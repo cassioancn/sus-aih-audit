@@ -1,0 +1,138 @@
+{
+  "generated_at_utc": "2026-11-30T01:31:43.810861Z",
+  "uf": "RS",
+  "competencias": [
+    "202607",
+    "202608",
+    "202609"
+  ],
+  "score_summary": {
+    "total_aihs": 225800,
+    "criticos": 11427,
+    "altos": 18783,
+    "moderados": 34422,
+    "regulares": 161168,
+    "valor_total_brl": 511915657.02,
+    "valor_critico_brl": 42319062.16
+  },
+  "shap_meta": {
+    "surrogate_r2": 0.9933,
+    "shap_base_value": 0.4874,
+    "worklist_size": 3500,
+    "global_feature_importance": [
+      {
+        "feature": "RULE_RISK_SCORE",
+        "label": "Score de violações determinísticas (SIGTAP/CNES)",
+        "mean_abs_shap": 0.27809
+      },
+      {
+        "feature": "DELTA_VALOR_UPCODING",
+        "label": "Ganho financeiro por troca de código (Upcoding)",
+        "mean_abs_shap": 0.05568
+      },
+      {
+        "feature": "RARIDADE_CID_PROC",
+        "label": "Raridade clínica da combinação CID × Procedimento",
+        "mean_abs_shap": 0.03716
+      },
+      {
+        "feature": "Z_DIAS",
+        "label": "Desvio de dias de permanência",
+        "mean_abs_shap": 0.03222
+      },
+      {
+        "feature": "FLAG_CID_INCOMPATIVEL",
+        "label": "Incompatibilidade oficial CID × Procedimento (SIGTAP)",
+        "mean_abs_shap": 0.02181
+      },
+      {
+        "feature": "Z_CUSTO",
+        "label": "Desvio de custo sem UTI vs. estrato",
+        "mean_abs_shap": 0.01603
+      },
+      {
+        "feature": "RAZAO_CUSTO_MEDIANA",
+        "label": "Razão custo observado / mediana do estrato",
+        "mean_abs_shap": 0.01575
+      },
+      {
+        "feature": "RATIO_VALOR_UPCODING",
+        "label": "Multiplicador de valor (Realizado / Solicitado)",
+        "mean_abs_shap": 0.01386
+      },
+      {
+        "feature": "TAXA_UPCODING_HOSP_MES",
+        "label": "Taxa mensal de upcoding do hospital",
+        "mean_abs_shap": 0.0134
+      },
+      {
+        "feature": "Z_VAL_SH",
+        "label": "Desvio de serviços hospitalares (VAL_SH)",
+        "mean_abs_shap": 0.01195
+      },
+      {
+        "feature": "TAXA_OCUPACAO_UTI_MES",
+        "label": "Taxa de ocupação mensal de UTI (CNES)",
+        "mean_abs_shap": 0.00903
+      },
+      {
+        "feature": "RAZAO_CUSTO_VS_CID",
+        "label": "Custo acima da mediana para o mesmo CID-10",
+        "mean_abs_shap": 0.00896
+      },
+      {
+        "feature": "RATIO_VAL_SIGTAP",
+        "label": "Razão valor cobrado / tabela SIGTAP",
+        "mean_abs_shap": 0.00755
+      },
+      {
+        "feature": "RATIO_DIAS_SIGTAP",
+        "label": "Permanência vs. média oficial SIGTAP",
+        "mean_abs_shap": 0.00547
+      },
+      {
+        "feature": "TAXA_OCUPACAO_LEITOS_MES",
+        "label": "Taxa de ocupação mensal de leitos SUS (CNES)",
+        "mean_abs_shap": 0.00545
+      }
+    ]
+  },
+  "validation": {
+    "synthetic_benchmark": {
+      "sample_size": 25000,
+      "injected_anomalies": 500,
+      "hybrid_roc_auc": 0.9888,
+      "hybrid_pr_auc": 0.8561,
+      "hybrid_recall_top2_pct": 74.2,
+      "hybrid_precision_top2_pct": 74.2,
+      "hybrid_recall_top5_pct": 94.4,
+      "naive_roc_auc": 0.7752,
+      "naive_pr_auc": 0.0677,
+      "naive_recall_top5_pct": 26.2,
+      "recall_by_type_top5_pct": {
+        "Alta Precoce em Cirurgia": 97.0,
+        "Incompatibilidade CID × Procedimento": 100.0,
+        "Superfaturamento de Custo (3.5-5.5x)": 75.0,
+        "UTI sem Leito Cadastrado (CNES)": 100.0,
+        "Upcoding Financeiro (Troca de Código)": 100.0
+      }
+    },
+    "anti_false_positive": {
+      "n_legit_expensive_aihs": 7714,
+      "naive_false_alarm_rate_pct": 40.4,
+      "hybrid_false_alarm_rate_pct": 0.0,
+      "n_legit_cardio_transplant": 4686,
+      "naive_cardio_false_alarm_pct": 18.2,
+      "hybrid_cardio_false_alarm_pct": 0.0
+    },
+    "temporal_stability": {
+      "competencias": [
+        "202607",
+        "202608",
+        "202609"
+      ],
+      "hospital_risk_spearman": 0.792
+    }
+  },
+  "hospital_count": 273
+}

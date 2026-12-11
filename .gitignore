@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Dados brutos e intermediários pesados (mantemos apenas data/gold/ compactado p/ Streamlit Cloud)
+data/raw/
+data/silver/
+*.dbc
+*.dbf
+*.zip
+
+# Ambiente local
+.env
+.DS_Store
+Thumbs.db

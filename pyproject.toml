@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sus-aih-audit"
+version = "0.1.0"
+description = "Auditoria e Detecção de Anomalias em AIHs do SUS com Dados Abertos DATASUS (SIH + CNES + SIGTAP), Ensemble ML e Explicabilidade SHAP"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "duckdb>=1.1.0",
+    "pyarrow>=17.0.0",
+    "pandas>=2.2.0",
+    "numpy>=2.0.0",
+    "scipy>=1.14.0",
+    "scikit-learn>=1.5.0",
+    "lightgbm>=4.5.0",
+    "shap>=0.46.0",
+    "pyreaddbc>=2.0.4",
+    "dbfread>=2.0.7",
+    "pysus>=2.12.0",
+    "requests>=2.32.0",
+    "streamlit>=1.40.0",
+    "plotly>=5.24.0",
+    "pydantic>=2.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
