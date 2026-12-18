@@ -1,10 +1,10 @@
-# 🏥 Auditoria e Detecção de Anomalias em AIHs do SUS (`sus-aih-audit`)
+# Auditoria e Detecção de Anomalias em AIHs do SUS (`sus-aih-audit`)
 
 Plataforma analítica e de *Machine Learning* ponta a ponta para **auditoria priorizada e explicável de Autorizações de Internação Hospitalar (AIHs)** do Sistema Único de Saúde (SUS), utilizando 100% de dados abertos oficiais do DATASUS (**SIH-SUS + CNES + SIGTAP**).
 
 ---
 
-## 🎯 Problemas de Negócio Resolvidos
+## Problemas de Negócio Resolvidos
 
 Todos os meses o SUS processa ~1 milhão de AIHs. Como é inviável auditar manualmente esse volume, o sistema substitui a auditoria por amostragem aleatória por uma fila priorizada e explicável atacando **5 dores reais**:
 
@@ -16,7 +16,7 @@ Todos os meses o SUS processa ~1 milhão de AIHs. Como é inviável auditar manu
 
 ---
 
-## 🏗️ Arquitetura (Medallion + ML Híbrido + Streamlit)
+## Arquitetura (Medallion + ML Híbrido + Streamlit)
 
 - **Ingestão (`src/ingestion/`):**
   - **SIH-SUS (`RD`)** e **CNES (`ST` + `LT`)** via `PySUS 2.x` (espelho oficial HTTPS Parquet) + enriquecimento de nomes de hospitais (API Dados Abertos MS) e municípios (API IBGE).
@@ -31,7 +31,7 @@ Todos os meses o SUS processa ~1 milhão de AIHs. Como é inviável auditar manu
 
 ---
 
-## 🚀 Como Executar
+## Como Executar
 
 ### 1. Instalar dependências
 ```bash
@@ -61,5 +61,5 @@ pytest -v
 
 ---
 
-## 💼 Transferibilidade para o Setor Privado
+## Transferibilidade para o Setor Privado
 A mesma arquitetura (normalização robusta intra-estrato + regras de negócio + ensemble não-supervisionado + explicabilidade SHAP) é diretamente aplicável a **auditoria de sinistros de operadoras de saúde (TISS/TUSS)**, **auditoria de notas fiscais de fornecedores** e **detecção de anomalias operacionais/financeiras no varejo**.
